@@ -1,7 +1,7 @@
-/* DRAFT — Arizona petrified wood shop endpoints. Leave blank until the catalog functions are deployed and approved.
+/* Arizona petrified wood shop endpoints.
    catalogUrl: public read endpoint that returns { items: [...] } of published rows only.
-   checkoutUrl: dynamic Stripe Checkout endpoint (reads the live price and quantity at checkout). */
+   checkoutUrl: intentionally blank until the AZ-only sales tax flow and PG_STRIPE_* secrets are wired. */
 window.__PG_PW_SHOP__ = {
-  catalogUrl: "",
+  catalogUrl: "https://iizraevxfwxsypodbfxs.supabase.co/functions/v1/petrified-wood-catalog",
   checkoutUrl: ""
 };
