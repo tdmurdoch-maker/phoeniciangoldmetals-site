@@ -1096,3 +1096,9 @@ a.button[aria-disabled="true"]:hover {
 .pw-ship-label { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--ink-soft); }
 .pw-ship-state { min-height: 44px; font: inherit; padding: 0.35rem 0.5rem; border-radius: 8px; border: 1px solid var(--line-gold); background: transparent; color: inherit; }
 .pw-tax-line { margin-top: 0; }
+
+/* ——— Store categories ——— */
+[hidden] { display: none !important; }
+.store-category { color: inherit; text-decoration: none; }
+.store-category:hover { border-color: var(--line-gold); color: inherit; }
+.store-category .button { align-self: flex-start; }
