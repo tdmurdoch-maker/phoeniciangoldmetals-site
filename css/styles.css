@@ -1063,3 +1063,31 @@ a.button[aria-disabled="true"]:hover {
 }
 .pw-soon h3 { margin: 0.2rem 0 0.5rem; }
 .pw-soon p:last-child { margin: 0; color: var(--ink-soft); }
+
+/* ——— Arizona petrified wood catalog (draft) ——— */
+.pw-provenance { display: block; margin: 0 0 1.2rem; }
+.pw-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.4rem; }
+.pw-chip {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-soft);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.pw-chip[aria-pressed="true"] { background: rgba(201, 164, 92, 0.18); color: var(--ink); }
+.pw-card .pw-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+.pw-photo-slot {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--line-gold);
+  border-radius: var(--radius-lg);
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+.pw-price { font-size: 1.2rem; font-weight: 700; color: var(--gold-soft); }
+.pw-badge { font-size: 0.82rem; color: var(--ink-soft); }
+.pw-badge-sold { color: #e3a392; }
