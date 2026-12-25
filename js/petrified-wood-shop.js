@@ -34,6 +34,17 @@
     if (text !== undefined && text !== null) n.textContent = text;
     return n;
   }
+  function disabledBtn(label) {
+    var b = el('button', 'button button-soon', label);
+    b.type = 'button';
+    b.disabled = true;
+    return b;
+  }
+  function checkoutError(code) {
+    if (code === 'sold_out') return 'This piece just sold out.';
+    if (code === 'checkout_closed') return 'Checkout is closed for this piece.';
+    return 'Checkout is not open yet.';
+  }
   function buy(p, card) {
     var st = stock(p).state;
     if (st === 'quote' || p.shipping_tier === 'ltl-freight') {
@@ -41,17 +52,12 @@
       q.href = 'contact.html';
       return q;
     }
-    if (st === 'sold') {
-      var so = el('button', 'button button-soon', 'Sold out');
-      so.disabled = true;
-      return so;
-    }
-    if (!p.price_cents || p.price_cents <= 0) {
-      var na = el('button', 'button button-soon', 'Not for sale yet');
-      na.disabled = true;
-      return na;
-    }
+    if (p.checkout_open !== true) return disabledBtn('Not for sale yet');
+    if (st === 'sold') return disabledBtn('Sold out');
+    if (!p.price_cents || p.price_cents <= 0) return disabledBtn('Not for sale yet');
     if (cfg.checkoutUrl) {
+      var wrap = el('div', 'pw-buy');
+      wrap.appendChild(el('p', 'pw-src pw-tax-line', 'Sales tax calculated at checkout (if applicable).'));
       var b = el('button', 'button', 'Buy');
       b.type = 'button';
       b.addEventListener('click', function () {
@@ -63,7 +69,7 @@
         }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
           .then(function (res) {
             if (res.ok && res.j && res.j.url) { window.location.assign(res.j.url); return; }
-            throw new Error(res.j && res.j.error === 'sold_out' ? 'This piece just sold out.' : 'Checkout is not open yet.');
+            throw new Error(checkoutError(res.j && res.j.error));
           })
           .catch(function (e) {
             b.disabled = false;
@@ -72,17 +78,19 @@
             note.textContent = e.message || 'Checkout is not open yet.';
           });
       });
-      return b;
+      wrap.appendChild(b);
+      return wrap;
     }
-    if (p.stripe_payment_link_url && /^https:\/\/buy\.stripe\.com\//.test(p.stripe_payment_link_url)) {
+    if (p.stripe_link_active === true && p.stripe_payment_link_url && /^https:\/\/buy\.stripe\.com\//.test(p.stripe_payment_link_url)) {
+      var linkWrap = el('div', 'pw-buy');
+      linkWrap.appendChild(el('p', 'pw-src pw-tax-line', 'Sales tax calculated at checkout (if applicable).'));
       var a = el('a', 'button', 'Buy');
       a.href = p.stripe_payment_link_url;
       a.rel = 'noopener noreferrer';
-      return a;
+      linkWrap.appendChild(a);
+      return linkWrap;
     }
-    var soon = el('button', 'button button-soon', 'Not for sale yet');
-    soon.disabled = true;
-    return soon;
+    return disabledBtn('Not for sale yet');
   }
   function card(p) {
     var c = el('article', 'card product-card pw-card');

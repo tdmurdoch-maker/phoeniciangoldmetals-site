@@ -1091,3 +1091,8 @@ a.button[aria-disabled="true"]:hover {
 .pw-price { font-size: 1.2rem; font-weight: 700; color: var(--gold-soft); }
 .pw-badge { font-size: 0.82rem; color: var(--ink-soft); }
 .pw-badge-sold { color: #e3a392; }
+
+.pw-buy { display: grid; gap: 0.45rem; margin-top: 0.4rem; }
+.pw-ship-label { display: grid; gap: 0.25rem; font-size: 0.85rem; color: var(--ink-soft); }
+.pw-ship-state { min-height: 44px; font: inherit; padding: 0.35rem 0.5rem; border-radius: 8px; border: 1px solid var(--line-gold); background: transparent; color: inherit; }
+.pw-tax-line { margin-top: 0; }
